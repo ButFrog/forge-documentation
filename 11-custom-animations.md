@@ -7,8 +7,6 @@ work, where they go and how a move plays them in Forge Studio.
 Making the animations themselves happens outside the game. This page covers
 what DD2gether needs.
 
-<!-- Owner: name the tools you use to make or edit DD2 motion lists. -->
-
 ## What works
 
 The animations have to be made for the skeleton of the enemy's base:
