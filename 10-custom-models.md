@@ -86,9 +86,12 @@ You don't have to type these: the **Models** card on the launcher's Forge
 Studio tab lists every model and material in your package, with **Copy model
 path** and **Copy material path** buttons. Paste them into Forge Studio.
 
-> **Pick your package's id first.** A material names its textures by these
-> paths, so your author handle and package name are inside your files.
-> Rename the package and every path has to change.
+> **Pick your package's id first.** Your author handle and package name are
+> part of every path: in your enemies' and items' files, and inside each
+> material, which names its textures by these paths. If you rename the
+> package or move models in from another one, **Convert** on the Models card
+> points the materials at your package's own textures again; the paths in
+> your enemies' and items' files you change yourself.
 
 ## A skin: a new body
 
@@ -141,8 +144,8 @@ stats:
     "name": "Wolf Knight's Greatsword",
     "look": {
         "skin": {
-            "mesh": "dd2gether/packages/dd2gether/boss_rush/wolf_knight_sword.mesh",
-            "material": "dd2gether/packages/dd2gether/boss_rush/wolf_knight_sword.mdf2",
+            "mesh": "dd2gether/packages/dd2gether/otherworld_trials/wolf_knight/wolf_knight_sword.mesh",
+            "material": "dd2gether/packages/dd2gether/otherworld_trials/wolf_knight/wolf_knight_sword.mdf2",
             "offset": [ 0, 0.1, 0 ],
             "scale": 1.3
         }

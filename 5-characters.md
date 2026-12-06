@@ -26,7 +26,7 @@ The ones you'll use most:
 | `grant_xp(pid, amount)` | Adds XP, with level-ups |
 | `set_level(pid, level)` | Jumps to a level |
 | `set_vocation(pid, job)` | Changes vocation: `1` Fighter, `2` Archer... or a custom vocation's id |
-| `give_item(pid, item, count)` | Adds items (negative takes them) |
+| `give_item(pid, item, count)` | Adds items (negative takes them; taking the last one of something worn takes it off) |
 | `equip(pid, slot, item)` | Puts an item on (and gives it, if they lack it). Slots: `0` weapon, `1` off-hand, `2` head, `3` body, `4` legs, `5` cloak |
 | `learn_skill(pid, skill, level)` | Teaches a skill |
 | `add_bonus_stats(pid, tag, stats)` | Extra stats, like `{ Attack = 10 }` |
@@ -131,6 +131,26 @@ replaces the base item's value:
 
 An element (fire, ice...) can't be given to an item: the game takes it from
 elsewhere, and the hits stay plain.
+
+**Who may wear armour.** An armour piece follows its base item's vocations.
+To change that, list them in `vocations`:
+
+```json
+{
+    "base": 6007,
+    "name": "Guardian Leg Plates",
+    "vocations": [ "warrior" ]
+}
+```
+
+The list replaces the base's: these leg plates are Fighter only in the game,
+and Warrior only here. The names: `fighter`, `archer`, `mage`, `thief`,
+`warrior`, `sorcerer`, `mystic_spearhand`, `magick_archer`, `trickster`. Leave
+`vocations` out and the piece keeps its base's vocations. A vocation of your
+own wears it when its armour list names one of these vocations: for a piece
+the [Demon Pack](examples/example/demon_pack)'s Demon Hunter (armour like a
+Fighter) should wear, list `fighter`. That lets Fighters wear it too; a piece
+for your own vocation alone isn't possible yet. Weapons always keep their base's vocations: their moves come from it.
 
 A weapon of your own can also look like a model of yours: see
 [Your own models](10-custom-models.md#a-weapon).

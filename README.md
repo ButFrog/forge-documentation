@@ -33,6 +33,8 @@ page covers one thing you'll want next.
   of its own with pictures (Google Docs)
 - [Your own models](10-custom-models.md): new bodies, weapons (for enemies and your own
   items) and pieces, yours or another modder's
+- [Your own animations](11-custom-animations.md): movesets for your enemies, yours or
+  another modder's
 
 ## Look things up
 
