@@ -1,0 +1,29 @@
+{
+    "id": "example/demon_hunt",
+    "version": "1.0.0",
+    "name": {
+        "en": "Demon Hunt"
+    },
+    "description": {
+        "en": "Ready up in the circle, then hunt the Demon Caller and its imps as Demon Hunters."
+    },
+    "authors": [
+        "Your name"
+    ],
+    "requires": [
+        { "package": "example/demon_pack" }
+    ],
+    "mode": {
+        "max_players": 4,
+        "vocations": [ "example/demon_pack/demon_hunter" ],
+        "placement": {
+            "spawn": { "x": 686.67, "y": 76.71, "z": 2064.42 },
+            "restore": false
+        },
+        "world": {
+            "start_hour": 22,
+            "day_minutes": 0,
+            "start_weather": "Cloudy"
+        }
+    }
+}

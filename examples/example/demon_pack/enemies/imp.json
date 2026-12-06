@@ -1,0 +1,15 @@
+{
+    "version": 2,
+    "base": "ch220000_00",
+    "name": "Imp",
+    "moves": {},
+    "stats": {
+        "hp": 400
+    },
+    "look": {
+        "scale": 0.7,
+        "colors": {
+            "ch20_000_body_mat": [ 0.84, 0.0, 0.0, 1.0 ]
+        }
+    }
+}

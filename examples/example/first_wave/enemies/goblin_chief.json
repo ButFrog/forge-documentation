@@ -1,0 +1,13 @@
+{
+    "version": 2,
+    "base": "ch220000_00",
+    "name": "Goblin Chief",
+    "moves": {},
+    "stats": {
+        "hp": 3000,
+        "hp_bars": 2
+    },
+    "look": {
+        "scale": 1.5
+    }
+}

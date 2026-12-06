@@ -1,0 +1,9 @@
+{
+    "base": 1003,
+    "name": "Demon Blade",
+    "stats": {
+        "physical": 240,
+        "stagger": 160,
+        "knockdown": 160
+    }
+}

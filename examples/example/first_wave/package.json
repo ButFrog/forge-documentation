@@ -1,0 +1,37 @@
+{
+    "id": "example/first_wave",
+    "version": "1.0.0",
+    "name": {
+        "en": "First Wave"
+    },
+    "description": {
+        "en": "Goblins attack in waves. Every wave brings one more."
+    },
+    "authors": [
+        "Your name"
+    ],
+    "thumbnail": "thumbnail.jpg",
+    "credits": [
+        { "name": "Mia", "for": "testing every wave" }
+    ],
+    "licenses": [
+        {
+            "for": "the thumbnail",
+            "license": "All rights reserved, DD2gether example only",
+            "author": "that.darn.maria",
+            "url": "https://www.instagram.com/that.darn.maria"
+        }
+    ],
+    "mode": {
+        "max_players": 4,
+        "placement": {
+            "spawn": { "x": 685.10, "y": 74.70, "z": 2053.89 },
+            "restore": false
+        },
+        "world": {
+            "start_hour": 12,
+            "day_minutes": 0,
+            "start_weather": "Sunny"
+        }
+    }
+}

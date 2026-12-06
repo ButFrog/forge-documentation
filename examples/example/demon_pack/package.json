@@ -1,0 +1,20 @@
+{
+    "id": "example/demon_pack",
+    "version": "1.0.0",
+    "name": {
+        "en": "Demon Pack"
+    },
+    "description": {
+        "en": "Two demons, a Demon Blade and the Demon Hunter vocation, for your modes to build on."
+    },
+    "authors": [
+        "Your name"
+    ],
+    "licenses": [
+        {
+            "for": "everything in it",
+            "license": "Free to build on and to hand out with your modes",
+            "author": "Your name"
+        }
+    ]
+}

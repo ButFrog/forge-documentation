@@ -1,0 +1,31 @@
+{
+    "id": "example/wolf_arena",
+    "version": "1.0.0",
+    "name": {
+        "en": "Wolf Arena"
+    },
+    "description": {
+        "en": "Three waves of wolves, then the pack leader. Gold for every wave."
+    },
+    "authors": [
+        "Your name"
+    ],
+    "credits": [
+        { "name": "Mia", "for": "fighting the pack until it felt fair" },
+        { "name": "Jon", "for": "the start circle idea" },
+        { "name": "Ana", "for": "finding the arena's spawn spots" },
+        { "name": "Leo", "for": "naming Old Greyfang" }
+    ],
+    "mode": {
+        "max_players": 4,
+        "placement": {
+            "spawn": { "x": 685.10, "y": 74.70, "z": 2053.89 },
+            "restore": false
+        },
+        "world": {
+            "start_hour": 20,
+            "day_minutes": 0,
+            "start_weather": "Cloudy"
+        }
+    }
+}

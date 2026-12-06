@@ -1,0 +1,8 @@
+{
+    "base": 4007,
+    "name": "Packhunter's Helm",
+    "stats": {
+        "defence": 40,
+        "magic_defence": 20
+    }
+}

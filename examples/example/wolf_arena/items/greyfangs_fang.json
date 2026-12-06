@@ -1,0 +1,9 @@
+{
+    "base": 1003,
+    "name": "Greyfang's Fang",
+    "stats": {
+        "physical": 210,
+        "stagger": 180,
+        "knockdown": 180
+    }
+}
