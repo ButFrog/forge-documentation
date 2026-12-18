@@ -8,6 +8,9 @@ The host's launcher keeps these characters between sessions. Players come back
 to the level and gear they had. **Reset progress** on your mode's card in the
 launcher starts everyone over.
 
+What players do themselves stays too: gear they put on or take off in the
+menu, items they use or combine, skills they set at a rest spot.
+
 ## Giving things
 
 Everything goes through `api.characters`, with the player's id first:

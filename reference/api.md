@@ -21,6 +21,7 @@ The tables the api gives you (a player, an enemy, a kill...) are on
 - [api.ui](#apiui)
 - [api.quests](#apiquests)
 - [api.markers](#apimarkers)
+- [api.sounds](#apisounds)
 - [api.maps](#apimaps)
 - [api.gimmicks](#apigimmicks)
 - [api.world](#apiworld)
@@ -189,10 +190,12 @@ and returns `true`, or `nil` and the reason.
 | `set_vocation(pid, job)` | `1` Fighter, `2` Archer, `3` Mage, `4` Thief, `5` Warrior, `6` Sorcerer, `7` Mystic Spearhand, `8` Magick Archer, `9` Trickster, `10` Warfarer, or a custom vocation's id (a library's by its full name). A change takes the weapons off, so `equip` the new vocation's after it; the vocation they already have changes nothing |
 | `unlock_vocation(pid, job, unlocked)` | Makes a vocation available (or not); a character's `unlocked` lists them |
 | `learn_skill(pid, id, level)` | A skill at a level. `0` forgets it |
-| `learn_core(pid, id, learned)` | A core skill |
-| `learn_augment(pid, id, learned)` | An augment |
+| `learn_core(pid, id, learned)` | A core skill: a game id, or [one of your own](../12-core-skills-and-augments.md) by name |
+| `learn_augment(pid, id, learned)` | An augment, the same way |
 | `equip_skill(pid, job, slot, id)` | Puts a skill in a slot |
-| `equip_augment(pid, job, slot, id)` | Puts an augment in a slot |
+| `equip_augment(pid, job, slot, id)` | Puts an augment in a slot (one of your own goes in any vocation's) |
+| `has_core(pid, name)` | `true` when the player learned your core skill and plays its vocation |
+| `has_augment(pid, name)` | `true` when your augment sits in a slot of the vocation they play |
 | `equip(pid, slot, item)` | Wears an item in a slot, and gives it first if they lack it. Item `0` takes it off |
 | `give_item(pid, item, count)` | Gives items (negative takes them) |
 | `give_gold(pid, amount)` | Gives gold (negative takes it) |
@@ -300,10 +303,30 @@ A quest: `{ title, summary, steps, step, state, complete, fail, track, players }
 | `hide(id)` | Removes it |
 | `inside(id)` | The ids of the players standing in it |
 
+## api.sounds
+
+Your package's own sounds: sound files in its `sounds/<bank>/` folder,
+converted on the launcher's Sounds card, named `"<bank>/<file name>"`. Every
+player near hears them like the game's enemy sounds: from that place, quieter
+with distance, at their effects volume. Authority only.
+
+| Call | Does |
+|---|---|
+| `play(name, { at = { x, y, z } })` | Plays it at a place; returns a handle |
+| `play(name, { enemy = id })` | Plays it on an enemy (the id `api.enemies.spawn` gave); it moves with the enemy |
+| `play(name, { ..., loop = true })` | Plays it again and again until `stop` |
+| `stop(handle)` | Ends it |
+
+```lua
+local roar = api.sounds.play("roars/big", { enemy = boss_id })
+api.sounds.play("ambience/wind", { at = { x = 704.2, y = 73.7, z = 1995.0 }, loop = true })
+```
+
 ## api.maps
 
-Your own levels, built from Unreal with [ue2re](../../../tools/ue2re/README.md)
-into your package (`ue2re build ... --package <your package folder>`). Every
+Your own levels, built from Unreal with [ue2re](../../../tools/ue2re/README.md).
+Put the pak it writes into your package's `client/pak` folder and press Convert
+in the launcher's Models… window: the map is then one of the package's maps. Every
 player's game places its own copy; a player who joins later gets them too.
 
 | Call | Does |
@@ -337,8 +360,6 @@ one is first moved back to where they stood when the mode started.
 Objects you place in the world: furniture, decorations, barricades. Every
 player sees them, also one who joins later.
 
-<!-- TODO (owner): placing needs the view (after the bridge look) and the list of objects (the census); until then spawn refuses every name. -->
-
 | Call | Does |
 |---|---|
 | `spawn(gimmick, pos, opts)` | Places one. Returns its id, or `nil, reason` |
@@ -346,8 +367,9 @@ player sees them, also one who joins later.
 | `get(id)` | The object: `{ id, gimmick, pos, yaw, tag, persist }`, or `nil` |
 | `each(tag)` | Loop over every object with that tag (leave it out for all): `for id, object in api.gimmicks.each("camp") do` |
 
-`gimmick` is the game's name for an object, like `"Gm80_046"`, from the list
-of objects you can place. `pos` is `{ x, y, z }` in world coordinates.
+`gimmick` is the game's name for an object, like `"Gm05_042"` (a plank
+table), from the [list of objects you can place](placeable-objects.md). `pos`
+is `{ x, y, z }` in world coordinates.
 
 **Options** (all optional):
 
@@ -358,8 +380,8 @@ of objects you can place. `pos` is `{ x, y, z }` in world coordinates.
 | `id` | Your own name for it (`"camp_table"`); without one you get `"#1"`, `"#2"`... |
 | `persist` | `true`: it's still there next session, until you despawn it |
 
-For now the list has only objects that stay put: nothing that breaks or can
-be carried.
+For now the list has only objects that stay put: they don't break, and
+nobody can pick them up.
 
 ## api.world
 
@@ -471,6 +493,7 @@ Calling again with the same `id` changes it. Colours: `api.hud.WHITE`,
 | Call | Gives |
 |---|---|
 | `api.log.info(text)` | A line in `re2_framework_log.txt` |
+| `api.session.kind` | `"mode"` in a game mode, `"studio"` in the Forge Studio, `"story"` for a [vocation's own script](../12-core-skills-and-augments.md#the-vocations-script) in story co-op or a campaign played alone |
 | `api.session.version` | Your package's version |
 | `api.session.max_players` | Your lobby size |
 | `api.session.items` | Your package's items, by file name |
@@ -495,7 +518,7 @@ Its `api` has:
 |---|---|
 | `session`, `authority`, `log`, `timer`, `hud` | The same as above |
 | `players` | `all`, `get`, `me`, `count` |
-| `characters` | `mine()`: this player's [character](objects.md#a-character) |
+| `characters` | `mine()`: this player's [character](objects.md#a-character); `has_core`, `has_augment` for any player ([your own core skills and augments](../12-core-skills-and-augments.md)) |
 | `state` | Read only: `table(name)`, `vars(name)`, `:get`, `:each`, `:count`, `:on_change` |
 | `net` | `send`, `on` |
 | `mailbox` | `send` to the host only, `on` |

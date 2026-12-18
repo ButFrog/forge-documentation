@@ -142,6 +142,16 @@ The host is a player as well, so your client script runs there in exactly the
 same way. Its messages to the host reach your rules on the same machine, and it
 reads state like everyone else. Write it once, for every player.
 
+## Outside game modes
+
+Your client script belongs to your game mode and runs only there
+(`api.session.kind` is `"mode"`, or `"studio"` in the Forge Studio).
+
+A vocation can have a script of its own, which runs wherever the vocation is
+played, the story included (together, or a campaign played alone). That's where
+[your own core skills and augments](12-core-skills-and-augments.md) get their
+effect.
+
 ## Libraries
 
 A [library](8-libraries.md) can bring a client script of its own. It runs

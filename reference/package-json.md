@@ -52,7 +52,7 @@ Every package has one, at the top of its folder. The folder is always
 
 | Field | What it is |
 |---|---|
-| `max_players` | Lobby size, 2 to 8. Needed |
+| `max_players` | Lobby size, 2 to 250 (Steam's limit; a new package starts at 8). Needed |
 | `vocations` | Your libraries' vocations your mode plays, by full name: `[ "frog/demon_pack/demon_hunter" ]`. Your own are always in |
 | `maps` | Your [maps](api.md#apimaps) placed when the mode starts: `[ "colosseum" ]` (a library's by full name). Each needs its place in `maps/<id>.json` |
 | `placement.spawn` | `{ x, y, z }` where players start, or a marker of one of your maps: `{ "map": "colosseum", "marker": "Start" }` |

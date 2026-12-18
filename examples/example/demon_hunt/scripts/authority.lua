@@ -1,6 +1,7 @@
 -- Demon Hunt: a mode built on the example/demon_pack library.
 --
--- Everyone plays the library's Demon Hunter. Players step into the circle;
+-- Everyone plays the library's Demon Hunter, with its core skill and its
+-- augment (the guild doesn't sell during a mode). Players step into the circle;
 -- each player's game counts a few seconds and tells these rules "ready"
 -- (client/scripts/init.lua). Once everyone is ready, the Demon Caller comes
 -- with its imps. Every demon slain counts for the party, on every screen.
@@ -14,6 +15,8 @@ local CALLER = PACK .. "demon_caller"
 local IMP = PACK .. "imp"
 local BLADE = PACK .. "demon_blade"
 local HUNTER = PACK .. "demon_hunter"
+local FOCUS = PACK .. "hunters_focus"   -- the Demon Hunter's core skill
+local BANE = PACK .. "demon_bane"       -- and its augment
 
 -- The game's items by id (docs/mode_guide/reference/items.md).
 local SWORD = 1000
@@ -47,6 +50,16 @@ local function has(list, value)
     return false
 end
 
+-- Hunter's Focus and Demon Bane, the augment in the Demon Hunter's first slot.
+local function give_focus_and_bane(api, player)
+    local ok, reason = api.characters.learn_core(player.pid, FOCUS)
+    if ok then ok, reason = api.characters.learn_augment(player.pid, BANE) end
+    if ok then ok, reason = api.characters.equip_augment(player.pid, HUNTER, 0, BANE) end
+    if not ok then
+        api.log.info("no Hunter's Focus or Demon Bane for " .. player.steam_name .. ": " .. tostring(reason))
+    end
+end
+
 -- Everyone a Demon Hunter with a sword and a shield, once their character has
 -- loaded. A change of vocation takes the weapons off, so they go on after it.
 local function prepare_characters(api)
@@ -56,9 +69,12 @@ local function prepare_characters(api)
             local ok, reason = api.characters.set_vocation(player.pid, HUNTER)
             if not ok then
                 api.log.info("no Demon Hunter for " .. player.steam_name .. ": " .. tostring(reason))
-            elseif not api.characters.get(player.pid).equipment[0] then
-                api.characters.equip(player.pid, 0, SWORD)
-                api.characters.equip(player.pid, 1, SHIELD)
+            else
+                give_focus_and_bane(api, player)
+                if not api.characters.get(player.pid).equipment[0] then
+                    api.characters.equip(player.pid, 0, SWORD)
+                    api.characters.equip(player.pid, 1, SHIELD)
+                end
             end
         end
     end

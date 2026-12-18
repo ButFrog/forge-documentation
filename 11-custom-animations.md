@@ -49,8 +49,8 @@ Into your package's `client/pak/`, as models do. Folders inside are fine:
 
 **Another modder's moveset:** ask its author first and credit them in your
 package (see [Licenses](1-first-mode.md#licenses)). Put its `.pak` or its
-extracted folder into `client/pak/` and click **Convert** on the launcher's
-Models card, as for [another modder's model](10-custom-models.md#another-modders-model).
+extracted folder into `client/pak/` and click **Convert** in the launcher's
+**Models…** window, as for [another modder's model](10-custom-models.md#another-modders-model).
 
 The launcher lists your package's motion lists when it starts Forge Studio.
 After adding one, start Forge Studio again.

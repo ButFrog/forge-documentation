@@ -348,11 +348,12 @@ short.
 ## 5. Play it
 
 1. Go to the **Play** tab and click **Forge**.
-2. Click **Host a game**, pick **First Wave** in the list, then **Create lobby**.
-3. Click **Start game**.
+2. Click **Play alone**, pick **First Wave** in the list, and click **Play alone**
+   at the bottom.
 
-Playing alone is fine for testing. Everyone plays a throwaway copy of their
-character, so nothing in your story save changes.
+Playing alone needs no lobby and no internet, so it's the quickest way to test.
+Everyone plays a throwaway copy of their character, so nothing in your story
+save changes.
 
 > **Changed a script?** Your scripts are read when the mode starts. Start the
 > game again from the launcher to see the change.
@@ -370,8 +371,10 @@ Mistakes don't crash the game. Instead:
 
 ## 7. Invite your friends
 
-Friends go to **Play**, **Forge**, **Join a game** and paste your lobby code. The
-launcher downloads your mode for them when they join, so for a mode like this
-one they don't have to install anything.
+To play together, choose **Host a game** instead of Play alone, click **Create
+lobby**, and **Start game** once your friends are in. Friends go to **Play**, **Forge**, **Join a
+game** and paste your lobby code. The launcher downloads your mode for them
+when they join, so for a mode like this one they don't have to install
+anything.
 
 **Next:** [How a mode works](2-how-it-works.md)

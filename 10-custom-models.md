@@ -21,9 +21,6 @@ way around it: it covers what DD2gether needs, not modelling.
   files. A bought model needs a license that allows that; see
   [Licenses](1-first-mode.md#licenses).
 
-<!-- Owner: check the tools and the steps below against how you make them
-(textures to .tex, the unpacking). -->
-
 ## Three kinds of models
 
 | Kind | Where in Forge Studio | What moves it |
@@ -82,16 +79,19 @@ You name it without `natives/stm/` and without the number at the end:
 
 Folders inside `client/pak/` are fine, as the second line shows.
 
-You don't have to type these: the **Models** card on the launcher's Forge
-Studio tab lists every model and material in your package, with **Copy model
-path** and **Copy material path** buttons. Paste them into Forge Studio.
+You don't have to type these: click **Models…** on the **Models** card of the
+launcher's Forge Studio tab. The window lists every model and material in your
+package, with **Copy model path** and **Copy material path** buttons. Paste
+them into Forge Studio.
 
 > **Pick your package's id first.** Your author handle and package name are
 > part of every path: in your enemies' and items' files, and inside each
 > material, which names its textures by these paths. If you rename the
-> package or move models in from another one, **Convert** on the Models card
-> points the materials at your package's own textures again; the paths in
-> your enemies' and items' files you change yourself.
+> package or move models in from another one, **Convert** in the **Models…**
+> window points the materials at your package's own textures again, and a
+> [skin with its own skeleton](13-skins-with-their-own-skeleton.md) at its own
+> hitboxes and sounds; the paths in your enemies' and items' files you change
+> yourself.
 
 ## A skin: a new body
 
@@ -177,8 +177,8 @@ allows it. Ask first, and credit them in your package; see
 1. **Put the mod into `client/pak/`**: its `.pak`, or its extracted folder
    (the one with `natives` inside). **Open client/pak** on the launcher's
    Forge Studio tab opens the folder.
-2. **Back in the launcher**, the **Models** card on the Forge Studio tab
-   lists what it found. Click **Convert**. It:
+2. **Back in the launcher**, click **Models…** on the **Models** card of the
+   Forge Studio tab. The window lists what it found. Click **Convert**. It:
    - unpacks a pak into a folder named after it, or moves an extracted
      folder's files up out of `natives/stm/`, with its textures' streaming
      parts in `client/streaming/`;
@@ -186,14 +186,14 @@ allows it. Ask first, and credit them in your package; see
    - rebuilds old materials on the game's current ones (an old material can
      leave a model invisible);
    - points the texture paths at the copies in your package.
-3. **Copy model path** and **Copy material path** on the card give the two
+3. **Copy model path** and **Copy material path** in the window give the two
    paths for Forge Studio.
 
 A mod replaces one of the game's models, so its files keep that model's path
 inside the new folder: the Shadowbringer sword becomes
 `shadowbringer1_3/character/wp/wp02/005/wp02_005.mesh`.
 
-Red lines on the card are files it can't convert, with the reason: for
+Red lines in the window are files it can't convert, with the reason: for
 example a pak without a list of its files (unpack it with a pak tool and put
 its `natives` folder in instead).
 
@@ -224,7 +224,8 @@ A model's first load can take a few seconds; after that it's quick.
   can hold models for others. Their enemies name the library's files by the
   library's own path. See [Libraries](8-libraries.md).
 
-## Not covered yet
+## A skin with its own skeleton
 
-A skin can also bring its own skeleton and animations, as some of
-Otherworld Trials' creatures do. That isn't open to packages in this version.
+A skin can also bring its own skeleton and animations: a monster model in RE
+Engine format that moves on its own. See
+[Skins with their own skeleton](13-skins-with-their-own-skeleton.md).

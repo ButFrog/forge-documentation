@@ -35,6 +35,10 @@ page covers one thing you'll want next.
   items) and pieces, yours or another modder's
 - [Your own animations](11-custom-animations.md): movesets for your enemies, yours or
   another modder's
+- [Your own core skills and augments](12-core-skills-and-augments.md): bought at the guild,
+  in game modes and in the story; what they do is the vocation's own script
+- [Skins with their own skeleton](13-skins-with-their-own-skeleton.md): a monster model in RE
+  Engine format as your enemy's body, with its own animations, sounds and hitboxes
 
 ## Look things up
 
@@ -43,6 +47,7 @@ page covers one thing you'll want next.
 - [What the api hands you](reference/objects.md): the fields of a player, an enemy, a kill...
 - [Game enemies](reference/enemies.md): every game enemy with its id and HP
 - [Game items](reference/items.md): every weapon and armour piece with its id
+- [Objects you can place](reference/placeable-objects.md): furniture, graves, bones... for `api.gimmicks`
 
 ## Examples
 
@@ -52,8 +57,8 @@ Each example is a complete mode you can install and play.
 |---|---|
 | [first_wave](examples/example/first_wave) | The first mode, finished: waves that grow, a countdown, a Forge enemy every third wave, starting over |
 | [wolf_arena](examples/example/wolf_arena) | New characters at level 20 in a Fighter's starter set, a start circle, a boss with a journal quest, gold, its own items (one for everyone, one on the boss's body), settings in their own file |
-| [demon_pack](examples/example/demon_pack) | A library: two Forge enemies (one summons the other), an item, a vocation, and a client script that offers modes a warning line and a bestiary (a window with tabs, on each player's own screen) |
-| [demon_hunt](examples/example/demon_hunt) | A mode on demon_pack: its content by full name, its vocation for everyone, and a client script with a ready vote (the mailbox) and a shared counter (state) |
+| [demon_pack](examples/example/demon_pack) | A library: two Forge enemies (one summons the other), an item, a vocation with a core skill and an augment of its own (and the vocation's script that shows them), and a client script that offers modes a warning line and a bestiary (a window with tabs, on each player's own screen) |
+| [demon_hunt](examples/example/demon_hunt) | A mode on demon_pack: its content by full name, its vocation for everyone with the core skill and the augment, and a client script with a ready vote (the mailbox) and a shared counter (state) |
 
 The First Wave picture is that.darn.maria's and only licensed for the example,
 so give your own mode a picture of its own.

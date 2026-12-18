@@ -38,5 +38,26 @@
         { "id": 8 },
         { "id": 3 }
     ],
+    "core_skills": [
+        {
+            "id": "hunters_focus",
+            "name": { "en": "Hunter's Focus" },
+            "description": { "en": "Shows Hunter's Focus on your screen." },
+            "usage": { "en": "Always on." },
+            "icon": 5,
+            "cost": 300,
+            "rank": 2
+        }
+    ],
+    "augments": [
+        {
+            "id": "demon_bane",
+            "name": { "en": "Demon Bane" },
+            "description": { "en": "Shows Demon Bane on your screen." },
+            "icon": 24,
+            "cost": 500,
+            "rank": 4
+        }
+    ],
     "guild_cost": 0
 }

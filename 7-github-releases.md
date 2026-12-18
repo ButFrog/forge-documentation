@@ -19,7 +19,6 @@ does the rest.
 "repo": "https://github.com/frog/wolf-arena"
 ```
 
-That's `https://github.com/<owner>/<name>` and nothing after it.
 
 ## Make a release
 

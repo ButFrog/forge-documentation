@@ -106,10 +106,8 @@ Furniture, decorations, a barricade across the road: place the game's own
 objects where you want them. Every player sees them, also one who joins
 later.
 
-<!-- TODO (owner): placing needs the view (after the bridge look) and the list of objects (the census); until then spawn refuses every name. -->
-
 ```lua
-api.gimmicks.spawn("Gm80_046", { x = 690.0, y = 74.6, z = 2050.0 }, { id = "camp_table", yaw = 1.57 })
+api.gimmicks.spawn("Gm05_042", { x = 690.0, y = 74.6, z = 2050.0 }, { id = "camp_table", yaw = 1.57 })
 
 -- later
 api.gimmicks.despawn("camp_table")
@@ -117,8 +115,10 @@ api.gimmicks.despawn("camp_table")
 
 With `persist = true` an object is still there the next time you host, until
 you despawn it, so players can come back to the camp they built. For now you
-can place objects that stay put; things that break or can be carried come
-later. See the [api reference](reference/api.md#apigimmicks).
+can place objects that stay put: they don't break, and nobody can pick them
+up. Things that break or can be carried come later. The
+[list of objects you can place](reference/placeable-objects.md) has their
+names; see also the [api reference](reference/api.md#apigimmicks).
 
 ## Time and weather
 
